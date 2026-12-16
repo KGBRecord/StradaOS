@@ -1,0 +1,3 @@
+I/AndroidRuntime( 4687): VM exiting with result code 0, cleanup skipped.
+I/AndroidRuntime( 5568): VM exiting with result code 0, cleanup skipped.
+I/AndroidRuntime( 6028): VM exiting with result code 0, cleanup skipped.

@@ -1,0 +1,3 @@
+     12 encima: modo 1
+     13 encima: modo 5
+      1 encima: setAlwaysOnTop

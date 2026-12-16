@@ -1,0 +1,12 @@
+BIEN | g1-cerrada-y-reabierta-derecha | pedido: 131 34 829 710 | está: 131 34 829 710 | tareas=22-22,12-12
+BIEN | g1-cerrada-y-reabierta-oculto | pedido: 134 24 1158 710 | está: 134 24 1158 710 | tareas=22-22,12-12
+BIEN | g1-cerrada-y-reabierta-izquierda | pedido: 534 34 1270 710 | está: 534 34 1270 710 | tareas=22-22,12-12
+tras la X | quiere=false abierta=false despejado=? arriba tareas=22-22,12-12 lista=true ocupado=false hueco=[547,24][1270,710] boton=477,559
+BIEN | g2-cerrada-con-la-x-derecha | pedido: 134 24 820 710 | está: 134 24 820 710 | tareas=25-25,22-22,12-12
+BIEN | g2-cerrada-con-la-x-oculto | pedido: 134 24 1158 710 | está: 134 24 1158 710 | tareas=25-25,22-22,12-12
+BIEN | g2-cerrada-con-la-x-izquierda | pedido: 547 24 1270 710 | está: 547 24 1270 710 | tareas=25-25,22-22,12-12
+sin número | quiere=true abierta=true despejado=? tareas= lista=true ocupado=false hueco=[547,24][1270,710] boton=477,559
+BIEN | avisa que hay que cerrarla
+BIEN | g4-recuperada-derecha | pedido: 134 24 820 710 | está: 134 24 820 710 | tareas=34-34
+BIEN | g4-recuperada-oculto | pedido: 134 24 1158 710 | está: 134 24 1158 710 | tareas=34-34
+BIEN | g4-recuperada-izquierda | pedido: 547 24 1270 710 | está: 547 24 1270 710 | tareas=34-34

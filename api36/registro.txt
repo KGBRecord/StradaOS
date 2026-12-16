@@ -1,0 +1,143 @@
+--------- beginning of main
+12-16 16:20:51.179  6557  6557 I StradaVentana: toque en el botón
+12-16 16:20:51.315  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:20:52.935  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:21:01.452  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:21:03.310  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:21:03.949  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:21:04.608  6557  6557 I StradaVentana: toque en el botón
+12-16 16:21:05.256  6557  6557 I StradaVentana: escondida (a pantalla completa, detrás)
+12-16 16:21:15.352  6557  6557 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:21:16.056  6557  6557 I StradaVentana: toque en el botón
+12-16 16:21:16.176  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:21:17.726  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:21:24.695  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:21:26.442  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:21:27.118  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:21:28.626  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:21:30.266  6557  6557 I StradaVentana: acomodar en [126,40][844,680]
+12-16 16:21:30.541  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:21:30.554  6557  6557 I StradaVentana: acomodar en [126,40][844,680]
+12-16 16:21:33.737  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [126,40][844,680]
+12-16 16:21:35.262  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:21:36.046  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[126,40][844,680] boton=922,644
+12-16 16:21:38.974  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [126,40][844,680]
+12-16 16:21:40.212  6557  6557 I StradaVentana: acomodar en [126,40][1165,680]
+12-16 16:21:41.574  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:21:41.581  6557  6557 I StradaVentana: acomodar en [126,40][1165,680]
+12-16 16:21:44.223  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [126,40][1165,680]
+12-16 16:21:45.724  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:21:46.331  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[126,40][1165,680] boton=1234,239
+12-16 16:21:48.549  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [126,40][1165,680]
+12-16 16:21:49.752  6557  6557 I StradaVentana: acomodar en [126,40][844,680]
+12-16 16:21:50.164  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:21:50.185  6557  6557 I StradaVentana: acomodar en [126,40][844,680]
+12-16 16:21:52.682  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [126,40][844,680]
+12-16 16:21:53.946  6557  6557 I StradaVentana: acomodar en [515,40][1270,680]
+12-16 16:21:54.685  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:21:54.781  6557  6557 I StradaVentana: acomodar en [515,40][1270,680]
+12-16 16:21:57.642  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:21:59.210  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:21:59.935  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:22:02.464  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:22:03.664  6557  6557 I StradaVentana: escondida (por la esquina)
+12-16 16:22:03.974  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:22:04.397  6557  6557 I StradaVentana: estado quiere=false abierta=false despejado=0 arriba tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:22:04.672  6557  6557 I StradaVentana: sigue a la vista, intento 2
+12-16 16:22:04.923  6557  6557 I StradaVentana: escondida (a pantalla completa, detrás) otra forma
+12-16 16:22:09.742  6557  6557 I StradaVentana: escondida al intento 2
+12-16 16:22:10.368  6557  6557 I StradaVentana: toque en el botón
+12-16 16:22:10.378  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:22:11.905  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:22:12.279  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:22:19.266  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:22:20.955  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:22:22.035  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:22:22.700  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:22:24.236  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:22:24.614  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:22:29.932  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:22:31.221  6557  6557 I StradaVentana: escondida (a pantalla completa, detrás)
+12-16 16:22:31.650  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:22:32.337  6557  6557 I StradaVentana: estado quiere=true abierta=false despejado=1 arriba tareas=36-36 lista=true ocupado=true hueco=[515,40][1270,680] boton=446,538
+12-16 16:22:36.269  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:22:37.798  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:22:41.633  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:22:43.638  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:22:44.136  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:22:46.750  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:22:48.282  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:22:48.685  6557  6557 I StradaVentana: toque en el botón
+12-16 16:22:49.346  6557  6557 I StradaVentana: escondida (a pantalla completa, detrás)
+12-16 16:22:49.626  6557  6557 I StradaVentana: estado quiere=false abierta=false despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:22:50.323  6557  6557 I StradaVentana: sigue a la vista, intento 2
+12-16 16:22:50.422  6557  6557 I StradaVentana: escondida (a pantalla completa, detrás) otra forma
+12-16 16:22:54.288  6557  6557 I StradaVentana: escondida al intento 2
+12-16 16:22:55.011  6557  6557 I StradaVentana: toque en el botón
+12-16 16:22:55.065  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:22:56.664  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:22:56.776  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=1 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:23:11.723  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:23:13.231  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:23:14.066  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:23:17.625  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:23:19.125  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:23:19.892  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:23:20.331  6557  6557 I StradaVentana: toque en el botón
+12-16 16:23:20.536  6557  6557 I StradaVentana: escondida (a pantalla completa, detrás)
+12-16 16:23:27.920  6557  6557 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:23:32.645  6557  6557 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:23:33.239  6557  6557 I StradaVentana: toque en el botón
+12-16 16:23:33.251  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:23:34.808  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:23:39.945  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:23:41.464  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:23:42.350  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:23:47.433  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:23:49.312  6557  6557 I StradaVentana: escondida (a pantalla completa, detrás)
+12-16 16:23:49.439  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:23:50.897  6557  6557 I StradaVentana: sigue a la vista, intento 2
+12-16 16:23:50.998  6557  6557 I StradaVentana: escondida (a pantalla completa, detrás) otra forma
+12-16 16:23:54.527  6557  6557 I StradaVentana: estado quiere=true abierta=false despejado=1 arriba tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:23:54.558  6557  6557 I StradaVentana: escondida al intento 2
+12-16 16:23:54.702  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:23:56.428  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:24:00.351  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:24:01.920  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:24:02.626  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:24:07.141  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:24:09.239  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:24:09.665  6557  6557 I StradaVentana: escondida (a pantalla completa, detrás)
+12-16 16:24:14.681  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:24:16.399  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:24:18.970  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:24:20.478  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:24:21.135  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:24:26.201  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:24:27.742  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:24:28.622  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:24:29.365  6557  6557 I StradaVentana: toque en el botón
+12-16 16:24:30.083  6557  6557 I StradaVentana: escondida (a pantalla completa, detrás)
+12-16 16:24:39.420  6557  6557 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:24:40.032  6557  6557 I StradaVentana: toque en el botón
+12-16 16:24:40.041  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:24:41.541  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:24:49.537  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:24:51.220  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:24:51.695  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:24:57.238  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:24:58.747  6557  6557 I StradaVentana: tarea 36-36
+12-16 16:24:59.147  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:25:00.283  6557  6557 I StradaVentana: detrás: se abre otra app
+12-16 16:25:12.547  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:25:14.053  6557  6557 I StradaVentana: marcas 41 y 43 (6 ms)
+12-16 16:25:14.053  6557  6557 I StradaVentana: tarea 42-42,36-36
+12-16 16:25:18.780  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:25:20.434  6557  6557 I StradaVentana: tarea 42-42,36-36
+12-16 16:25:20.884  6557  6557 I StradaVentana: estado quiere=true abierta=true despejado=1 tareas=42-42,36-36 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-16 16:25:27.211  6557  6557 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-16 16:25:28.408  6557  6557 I StradaVentana: marcas 44 y 45 (37 ms)
+12-16 16:25:28.614  6557  6557 I StradaVentana: escondida (a pantalla completa, detrás)
+12-16 16:25:28.950  6557  6557 I StradaVentana: tarea 42-42,36-36
+12-16 16:25:33.581  6557  6557 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas= lista=false ocupado=false hueco=[515,40][1270,680] boton=no
+12-16 16:25:36.056  6557  6557 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas= lista=false ocupado=false hueco=[515,40][1270,680] boton=no
