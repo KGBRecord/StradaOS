@@ -3712,7 +3712,7 @@ public class Main extends Activity {
         final float shift = 96 * s;
         final View[] moving = mapGaugeBox != null ? new View[]{panel, navBtn, handle, mapGaugeBox} : new View[]{panel, navBtn, handle};
         if (!hasPanel) handle.setVisibility(View.GONE);
-        final boolean open0 = prefs.getBoolean("aa_panel_open", true);
+        final boolean open0 = prefs.getBoolean("aa_panel_open", true) && (mapH >= 260 || !hasPanel);   // mapa bajo (vertical/cuadrada): el panel arranca plegado para no tapar el mapa
         for (View v : moving) v.setTranslationY(open0 ? 0 : shift);
         chev.setRotation(open0 ? 90 : -90);
         // #68: lo que tapan abajo el panel y su flechita (abierto / plegado), para el carro «Abajo»
@@ -3734,7 +3734,7 @@ public class Main extends Activity {
                 if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { y0 = e.getRawY(); return true; }
                 if (e.getActionMasked() != MotionEvent.ACTION_UP) return true;
                 float d = e.getRawY() - y0;
-                boolean isOpen = prefs.getBoolean("aa_panel_open", true);
+                boolean isOpen = panel.getTranslationY() < shift / 2;
                 if (d < -12 * s) setOpen[0].run();
                 else if (d > 12 * s) setOpen[1].run();
                 else setOpen[isOpen ? 1 : 0].run();
