@@ -7490,7 +7490,7 @@ public class Main extends Activity {
             crDockY = H - 16 - crDockH;
             crRailX = 16; crRailW = W0 - 32;
             crPW = W0 - 32;
-            crPH = Math.min(452, Math.max(360, H * 0.42f));
+            crPH = H < 760 ? 330 : Math.min(452, Math.max(360, H * 0.42f));   // pantalla baja (480x480): panel más bajo, el resto cabe
             crPX0 = crPX1 = 16;
             crPY = crDockY - CR_M - crPH;
             crStripW = 456; crStripH = 86;
@@ -7498,6 +7498,8 @@ public class Main extends Activity {
             crEdgeL = 16; crEdgeR = W0 - 16;
             crNavW = 340;
             crCtlY = Math.max(190, (crPY - crStripH - CR_M) - 3 * 54 - 20);
+            // pantalla baja: los botones del mapa van junto al velocímetro, sin entrar al panel ni a la píldora de arriba
+            if (H < 760) crCtlY = Math.max(66, Math.min(crCtlY, crPY - CR_M - (3 * 44 + 20) - 4));
         } else {
             crDockY = CR_M; crDockH = H - 2 * CR_M;
             crRailX = 10 + tabL; crRailW = 66;
@@ -7524,7 +7526,7 @@ public class Main extends Activity {
         float sh = crStripOn() ? crStripH : 0;
         if (vertical) {
             float mid = premW() / 2, hy = crDockY - CR_M - crHH;
-            float bottom = hid ? hy : crPY, sy = bottom - CR_M - crStripH;
+            float bottom = hid ? hy : crPY, sy = bottom - (boardH < 760 && !hid ? 22 : CR_M) - crStripH;
             return new float[]{crPX0, hid ? H + 30 : crPY, hid ? 0 : 1, mid - crHW / 2, hid ? hy : hy + 40, hid ? 1 : 0,
                 crEdgeL, crEdgeR - crPillW, crEdgeR - 48, mid - crStripW / 2, sy, 0, 0, H - (strip ? sy + crStripH - sh : bottom) + 10};
         }
@@ -7840,7 +7842,7 @@ public class Main extends Activity {
     private void crBuildCtl() {
         FrameLayout box = new FrameLayout(this);
         box.setClipChildren(false);
-        float b = vertical ? 48 : 44;
+        float b = vertical && boardH >= 760 ? 48 : 44;
         int[] ic = {Faro.I_PLUS, Faro.I_MINUS, Faro.I_LOCATE};
         String[] nm = {"Acercar", "Alejar", "Centrar"};
         for (int i = 0; i < 3; i++) {
@@ -8068,7 +8070,7 @@ public class Main extends Activity {
         }
         float bx = vertical ? 20 : 64, by = vertical ? 80 : 62;
         crBodyW = crPW - bx - (vertical ? 20 : 14);
-        crBodyH = crPH - by - (vertical ? 18 : 16);
+        crBodyH = crPH - by - (vertical ? (boardH < 760 ? 26 : 18) : 16);
         // arriba: el nombre de la pestaña, pasar de lado y esconder
         int txt = Cristal.text(LIGHT);
         float hb = vertical ? 44 : 36, hx = crPW - 14 - hb, hy = vertical ? 19 : 14;
@@ -8203,7 +8205,7 @@ public class Main extends Activity {
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-2, -2);
         slp.leftMargin = (int) (8 * s);
         ar.addView(sourceTv, slp);
-        float big = vertical ? 84 : 88, sm = 66;
+        float big = vertical ? (hh < 260 ? 72 : 84) : 88, sm = vertical && hh < 260 ? 58 : 66;
         FrameLayout prev = crBtn("skip_previous", sm, 36, Cristal.Pane.soft(s, sm / 2, LIGHT), txt);
         FrameLayout next = crBtn("skip_next", sm, 36, Cristal.Pane.soft(s, sm / 2, LIGHT), txt);
         FrameLayout play = crBtn("play_arrow", big, 46, new Cristal.Pane(s, big / 2, RED | 0xFF000000, false), 0xFFFFFFFF);
@@ -8215,7 +8217,7 @@ public class Main extends Activity {
         next.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT));
         float th = 30 * Math.max(1, FONT), ah = 26 * Math.max(1, FONT);
         if (vertical) {
-            float A = Math.min(190, hh - big - 70);
+            float A = Math.min(190, hh - big - (hh < 260 ? 60 : 70));
             place(f, cov, 0, 0, A, A);
             place(f, trackTv, A + 22, A / 2 - th - 2, w - A - 22, th);
             place(f, ar, A + 22, A / 2 + 4, w - A - 22, ah);
