@@ -11316,8 +11316,17 @@ public class Main extends Activity {
         if (trying) trialBadge = badge;
         badge.setBackground(inUse ? round(RED, 10) : round(RED_DARK, 10));
         badge.setPadding((int) (8 * s), (int) (2 * s), (int) (8 * s), (int) (2 * s));
-        nameRow.addView(badge);
-        cell.addView(nameRow);
+        if (portrait) {
+            // 3 por fila (celda angosta): la etiqueta va debajo del nombre para que no lo aplaste ni lo corte
+            cell.addView(nameRow);
+            LinearLayout.LayoutParams bdl = new LinearLayout.LayoutParams(-2, -2);
+            bdl.leftMargin = (int) (2 * s);
+            bdl.topMargin = (int) (4 * s);
+            cell.addView(badge, bdl);
+        } else {
+            nameRow.addView(badge);
+            cell.addView(nameRow);
+        }
         TextView ds = tv(Prem.desc(id), 11.5f, MUTED, false);
         ds.setSingleLine(false);
         ds.setMaxLines(2);
@@ -11399,7 +11408,7 @@ public class Main extends Activity {
         int pad = (int) (20 * s);
         box.setPadding(pad, pad, pad, (int) (6 * s));
         android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        boolean narrow = dm.widthPixels < dm.heightPixels;
+        boolean narrow = dlgNarrow(dm);
         box.setOrientation(narrow ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         ImageView qr = new ImageView(this);
         qr.setImageBitmap(qrBitmap(url, (int) (170 * s)));
@@ -11717,6 +11726,14 @@ public class Main extends Activity {
             .show();
     }
 
+    /** ¿La tarjeta de Dlg es muy angosta para poner el QR al lado del texto? (vertical, o cuadrada: 720x720 da ~380 px) */
+    private boolean dlgNarrow(android.util.DisplayMetrics dm) {
+        int w = dm.widthPixels, h = dm.heightPixels;
+        if (w < h) return true;
+        float cardW = Math.min(w * 0.94f, 540 * Math.min(w / 1024f, h / 600f));
+        return cardW < 470 * s;
+    }
+
     private int trialPollGen;
 
     /** El QR para el celular. Con internet en la pantalla, el tema se activa solo; sin internet, se escribe el código. */
@@ -11729,7 +11746,7 @@ public class Main extends Activity {
         int pad = (int) (20 * s);
         box.setPadding(pad, pad, pad, (int) (6 * s));
         android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        boolean narrow = dm.widthPixels < dm.heightPixels;
+        boolean narrow = dlgNarrow(dm);
         box.setOrientation(narrow ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         ImageView qr = new ImageView(this);
         qr.setImageBitmap(qrBitmap(url, (int) (190 * s)));
@@ -14601,7 +14618,13 @@ public class Main extends Activity {
         ImageView iv = new ImageView(this);
         iv.setImageBitmap(shown);
         iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        FrameLayout.LayoutParams ivlp = new FrameLayout.LayoutParams((int) (396 * s), (int) (240 * s));
+        // la tarjeta de Dlg mide min(94% del ancho, 540·S): en pantallas cuadradas (720x720) 396·s no cabía y se cortaba
+        android.util.DisplayMetrics pdm = getResources().getDisplayMetrics();
+        int psw = pdm.widthPixels, psh = pdm.heightPixels;
+        float pS = psw >= psh ? Math.min(psw / 1024f, psh / 600f) : Math.min(psw / 600f, psh / 1024f);
+        float pfit = Math.min(396 * s, Math.min(psw * 0.94f, 540 * pS) - pad * 2 - 4);
+        float pk = Math.min(1f, Math.max(0.3f, pfit / (396 * s)));
+        FrameLayout.LayoutParams ivlp = new FrameLayout.LayoutParams((int) (396 * s * pk), (int) (240 * s * pk));
         ivlp.gravity = Gravity.CENTER;   // en pantallas anchas la foto quedaba pegada a la izquierda
         box.addView(iv, ivlp);
         String title = already ? "La foto ya trae fondo transparente"
@@ -15397,7 +15420,9 @@ public class Main extends Activity {
         if (board != null) board.setVisibility(View.INVISIBLE);
 
         FrameLayout panel = new FrameLayout(this);
-        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) ((vertical ? 720 : 1024) * s), (int) ((vertical ? boardH : 600) * s));
+        // horizontal: el panel ocupa toda la pantalla (cuadradas 720x720, 1024x768, 1920x720...), no solo el lienzo de 1024x600
+        float pwv = vertical ? 720 : Math.max(1024f, Math.min(boxW / s, 1500f)), phv = vertical ? boardH : Math.max(600f, boxH / s);
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (pwv * s), (int) (phv * s));
         plp.gravity = Gravity.CENTER;
         settingsView.addView(panel, plp);
 
@@ -15411,7 +15436,7 @@ public class Main extends Activity {
         sideSc.setVerticalScrollBarEnabled(false);
         sideSc.setBackground(round(CARD, 20));
         sideSc.addView(side, new FrameLayout.LayoutParams(-1, -2));
-        place(panel, sideSc, 16, 16, 240, 568);
+        place(panel, sideSc, 16, 16, 240, phv - 32);
         LinearLayout brand = new LinearLayout(this);
         brand.setGravity(Gravity.CENTER_VERTICAL);
         brand.setPadding((int) (8 * s), 0, 0, (int) (8 * s));
@@ -15478,7 +15503,7 @@ public class Main extends Activity {
         };
         sc.setVerticalScrollBarEnabled(false);
         if (vertical) place(panel, sc, 16, 84, 688, boardH - 96);
-        else place(panel, sc, 272, 16, 736, 568);
+        else place(panel, sc, 272, 16, pwv - 288, phv - 32);
         settingsScroll = sc; settingsScrollCat = cat; settingsScrollSub = subKey;
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
@@ -19052,7 +19077,7 @@ public class Main extends Activity {
         FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-2, -2);
         clp.gravity = Gravity.TOP | Gravity.RIGHT;
         clp.rightMargin = (int) (24 * s);
-        clp.topMargin = (int) (16 * s);
+        clp.topMargin = (int) ((vertical ? 60 : 16) * s);   // vertical (720 de ancho): la barra baja a su propia fila, no pisa el título
         drawer.addView(bar, clp);
         close.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { closeDrawer(); }
@@ -19157,7 +19182,7 @@ public class Main extends Activity {
             }
         });
         FrameLayout.LayoutParams glp = new FrameLayout.LayoutParams(-1, -1);
-        glp.topMargin = (int) (76 * s);
+        glp.topMargin = (int) ((vertical ? 116 : 76) * s);
         glp.leftMargin = (int) (16 * s);
         glp.rightMargin = (int) (16 * s);
         drawer.addView(grid, glp);
