@@ -9565,8 +9565,11 @@ public class Main extends Activity {
             // vertical: a lo ancho manda (los dos círculos y el logo en fila); las tarjetas apiladas y todo centrado
             ckIns = 12;
             float inH = Math.min(330, (bw - 2 * ckIns) / 2.3f);
+            // pantalla muy baja: los círculos se achican para que las tarjetas de abajo (≥ 140) quepan enteras
+            int nc = showPlayer ? 2 : 1;
+            inH = Math.max(110, Math.min(inH, ckBodyH - nc * gap - nc * 140 - 2 * ckIns));
             ckPW = bw; ckPH = inH + 2 * ckIns; ckPX = x0;
-            float cardH = Math.max(160, Math.min(230, (ckBodyH - ckPH - 2 * gap) / 2));
+            float cardH = Math.max(140, Math.min(230, (ckBodyH - ckPH - 2 * gap) / 2));
             float total = ckPH + 2 * gap + (showPlayer ? 2 : 1) * cardH - (showPlayer ? 0 : gap);
             ckPY = top + Math.max(0, (ckBodyH - total) / 2);
             float cy = ckPY + ckPH + gap;
@@ -9579,7 +9582,7 @@ public class Main extends Activity {
         }
         // la píldora de adentro es la tarjeta del mapa (el carrusel)
         mapX = ckPX + ckIns; mapY = ckPY + ckIns; mapW = ckPW - 2 * ckIns; mapH = ckPH - 2 * ckIns;
-        ckD = mapH * 0.90f;
+        ckD = mapH * (vertical ? 0.80f : 0.90f);   // vertical: los aros no llegan a la pestaña de la hora
         ckCy = mapH / 2;
         ckGx = mapH / 2;
         ckMx = mapW - mapH / 2;
