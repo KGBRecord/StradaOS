@@ -11312,8 +11312,17 @@ public class Main extends Activity {
         if (trying) trialBadge = badge;
         badge.setBackground(inUse ? round(RED, 10) : round(RED_DARK, 10));
         badge.setPadding((int) (8 * s), (int) (2 * s), (int) (8 * s), (int) (2 * s));
-        nameRow.addView(badge);
-        cell.addView(nameRow);
+        if (portrait) {
+            // 3 por fila (celda angosta): la etiqueta va debajo del nombre para que no lo aplaste ni lo corte
+            cell.addView(nameRow);
+            LinearLayout.LayoutParams bdl = new LinearLayout.LayoutParams(-2, -2);
+            bdl.leftMargin = (int) (2 * s);
+            bdl.topMargin = (int) (4 * s);
+            cell.addView(badge, bdl);
+        } else {
+            nameRow.addView(badge);
+            cell.addView(nameRow);
+        }
         TextView ds = tv(Prem.desc(id), 11.5f, MUTED, false);
         ds.setSingleLine(false);
         ds.setMaxLines(2);
@@ -19048,7 +19057,7 @@ public class Main extends Activity {
         FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-2, -2);
         clp.gravity = Gravity.TOP | Gravity.RIGHT;
         clp.rightMargin = (int) (24 * s);
-        clp.topMargin = (int) (16 * s);
+        clp.topMargin = (int) ((vertical ? 60 : 16) * s);   // vertical (720 de ancho): la barra baja a su propia fila, no pisa el título
         drawer.addView(bar, clp);
         close.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { closeDrawer(); }
@@ -19153,7 +19162,7 @@ public class Main extends Activity {
             }
         });
         FrameLayout.LayoutParams glp = new FrameLayout.LayoutParams(-1, -1);
-        glp.topMargin = (int) (76 * s);
+        glp.topMargin = (int) ((vertical ? 116 : 76) * s);
         glp.leftMargin = (int) (16 * s);
         glp.rightMargin = (int) (16 * s);
         drawer.addView(grid, glp);
