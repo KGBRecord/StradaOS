@@ -11037,16 +11037,22 @@ public class Main extends Activity {
         sourceTv.setPadding(0, 0, (int) (4 * s), 0);
         place(card, sourceTv, w * 0.38f, 12, w * 0.62f - m + 4, 16);
         // horizontal: carátula un poco más chica para dejar aire entre la línea de tiempo y los botones
-        float A = vertical ? Math.min(hh * 0.46f, w * 0.36f) : Math.min(hh * 0.39f, w * 0.34f), ay = vertical ? 32 : 30;
+        // vertical angosto (pantallas de 592..720 de lienzo, p. ej. 480x800): carátula más chica y textos en dos líneas
+        // para que el título y el artista no salgan con puntos suspensivos
+        boolean narrowV = vertical && w < 240;
+        float A = vertical ? Math.min(hh * (narrowV ? 0.44f : 0.46f), w * (narrowV ? 0.26f : 0.36f))
+                : Math.min(hh * 0.39f, w * 0.34f), ay = vertical ? (narrowV ? 28 : 32) : 30;
         playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
         // carátula cuadrada con esquinas redondas y el avance alrededor con la misma forma (como la referencia)
         playerArt.setSquare(LIGHT ? 0x1F000000 : 0x2EFFFFFF, LIGHT ? 0x14000000 : 0x1AFFFFFF);
         place(card, playerArt, m, ay, A, A);
         float tx = m + A + 10, tw = w - tx - m + 2;
         trackTv = tv("Nada sonando", vertical ? 15 : 14, TEXT, true);
-        place(card, trackTv, tx, ay + A * 0.5f - 21, tw, 20);
+        if (narrowV) { trackTv.setSingleLine(false); trackTv.setEllipsize(null); trackTv.setMaxLines(2); trackTv.setLineSpacing(0, 0.9f); }
+        place(card, trackTv, tx, ay + A * 0.5f - (narrowV ? 24 : 21), tw, narrowV ? 38 : 20);
         artistTv = tv("Radio, Bluetooth o USB", 11, MUTED, false);
-        place(card, artistTv, tx, ay + A * 0.5f + 3, tw, 16);
+        if (narrowV) { artistTv.setSingleLine(false); artistTv.setEllipsize(null); artistTv.setMaxLines(2); artistTv.setLineSpacing(0, 0.9f); }
+        place(card, artistTv, tx, ay + A * 0.5f + (narrowV ? 8 : 3), tw, narrowV ? 32 : 16);
         timePosTv = tv("", 10, MUTED, false);   // no se muestra: el avance va en el anillo de la carátula
         float rowTop = ay + A + (vertical ? 2 : 10), rowH = hh - rowTop - (vertical ? 6 : 8), ps = Math.min(40, rowH), bs = ps;
         float cx = w / 2, ry = rowTop + (rowH - ps) / 2, sp = Math.min(14, (w - 3 * ps) / 4);
