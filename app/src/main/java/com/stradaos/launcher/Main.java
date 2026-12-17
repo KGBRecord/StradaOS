@@ -15393,7 +15393,9 @@ public class Main extends Activity {
         if (board != null) board.setVisibility(View.INVISIBLE);
 
         FrameLayout panel = new FrameLayout(this);
-        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) ((vertical ? 720 : 1024) * s), (int) ((vertical ? boardH : 600) * s));
+        // horizontal: el panel ocupa toda la pantalla (cuadradas 720x720, 1024x768, 1920x720...), no solo el lienzo de 1024x600
+        float pwv = vertical ? 720 : Math.max(1024f, Math.min(boxW / s, 1500f)), phv = vertical ? boardH : Math.max(600f, boxH / s);
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (pwv * s), (int) (phv * s));
         plp.gravity = Gravity.CENTER;
         settingsView.addView(panel, plp);
 
@@ -15407,7 +15409,7 @@ public class Main extends Activity {
         sideSc.setVerticalScrollBarEnabled(false);
         sideSc.setBackground(round(CARD, 20));
         sideSc.addView(side, new FrameLayout.LayoutParams(-1, -2));
-        place(panel, sideSc, 16, 16, 240, 568);
+        place(panel, sideSc, 16, 16, 240, phv - 32);
         LinearLayout brand = new LinearLayout(this);
         brand.setGravity(Gravity.CENTER_VERTICAL);
         brand.setPadding((int) (8 * s), 0, 0, (int) (8 * s));
@@ -15474,7 +15476,7 @@ public class Main extends Activity {
         };
         sc.setVerticalScrollBarEnabled(false);
         if (vertical) place(panel, sc, 16, 84, 688, boardH - 96);
-        else place(panel, sc, 272, 16, 736, 568);
+        else place(panel, sc, 272, 16, pwv - 288, phv - 32);
         settingsScroll = sc; settingsScrollCat = cat; settingsScrollSub = subKey;
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
