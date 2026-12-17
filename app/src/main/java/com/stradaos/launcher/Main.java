@@ -1851,7 +1851,7 @@ public class Main extends Activity {
     /** Ancho del lienzo vertical: 720 en pantallas normales; baja hasta VW_MIN en pantallas chicas (480x480) para que los textos no queden diminutos. */
     private float vw = 720;
     static final float VW_MIN = 592f, VW_FLOOR_S = 0.95f;   // 592 = 16 + 300 (vehículo) + 12 + 248 (reproductor) + 16
-    /** Alto mínimo del lienzo vertical; si la pantalla es más baja, el inicio se desliza hacia arriba/abajo (480x480…). */
+    /** Alto mínimo del lienzo vertical; si la pantalla es más baja, todo se encoge para caber (480x480…). */
     static final float VH_MIN = 680f;
     private boolean boardScroll;
     /** Ancho de una tarjeta lateral (vehículo) en vertical: 300 en el lienzo de 720, proporcional en los más angostos. */
@@ -1861,8 +1861,14 @@ public class Main extends Activity {
         vw = Math.max(VW_MIN, Math.min(720f, W / VW_FLOOR_S));
         s = W / vw;
         float dh = H / s;
-        boardScroll = dh < VH_MIN;
-        if (boardScroll) dh = VH_MIN;
+        boardScroll = false;
+        if (dh < VH_MIN) {
+            // pantalla muy baja para el diseño vertical (480x480): todo se encoge para caber entera (sin deslizar);
+            // el lienzo se ensancha con lo que sobra de ancho
+            s = H / VH_MIN;
+            vw = W / s;
+            dh = VH_MIN;
+        }
         ex = vw - 1024;   // negativo: lo que va pegado a la derecha se corre hacia adentro
         uiS = s;
         boardH = dh;
