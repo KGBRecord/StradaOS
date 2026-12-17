@@ -8616,9 +8616,14 @@ public class Main extends Activity {
             float maxH = H * 0.44f;
             mgWinH = "h".equals(mgShape) ? Math.min(maxH, (mgWinW - 2 * MG_PAD) / a + 2 * MG_PAD + MG_NAVGAP + MG_NAV) : maxH;
             mgColX = MG_M; mgColW = W0 - 2 * MG_M;
-            mgTopH = shortVertical ? 136 : 156;
+            mgTopH = H < 760 ? 124 : shortVertical ? 136 : 156;
+            // pantallas bajas (480x480): la ventana cede alto para que el velocímetro y el reproductor no se aplasten
+            float dockBlk = mgDockH > 0 ? mgDockH + MG_GAP : 0;
+            float room = H - 2 * MG_M - dockBlk - 2 * MG_GAP - mgTopH;   // alto para la ventana y la fila del velocímetro
+            float midMin = showPlayer ? 190 : 150;
+            if (room - mgWinH < midMin) mgWinH = Math.max(170, room - midMin);
             mgMidY = mgWinY + mgWinH + MG_GAP + mgTopH + MG_GAP;
-            mgMidH = H - MG_M - (mgDockH > 0 ? mgDockH + MG_GAP : 0) - mgMidY;
+            mgMidH = H - MG_M - dockBlk - mgMidY;
             mgBotY = 0; mgBotH = 0;
         } else if ("h".equals(mgShape)) {
             // celular en horizontal: la ventana ancha arriba (del lado elegido) y una fila abajo
@@ -8928,8 +8933,10 @@ public class Main extends Activity {
         timeTv.setEllipsize(null);
         float block = em * 1.02f + 8 + dateH + (wxH > 0 ? wxH + 8 : 0), y0 = Math.max(12, (hh - block) / 2);
         place(card, timeTv, p - em * 0.04f, y0, w - 2 * p + em * 0.08f, em * 1.12f);
-        dateTv = mgTv("", 15, true, false);
-        place(card, dateTv, p, y0 + em * 1.02f + 8, w - 2 * p - iw, dateH);
+        dateTv = mgTv("", w - 2 * p - iw < 170 ? 13 : 15, true, false);
+        dateTv.setSingleLine(true);
+        dateTv.setEllipsize(TextUtils.TruncateAt.END);
+        place(card, dateTv, p, y0 + em * 1.02f + 8, w - 2 * p - iw - 6, dateH);
         // Wi-Fi, Bluetooth y Ajustes a la derecha de la fecha (así nunca chocan con la hora grande)
         place(card, icons, w - 8 - iw, y0 + em * 1.02f + 8 + dateH / 2 - 16, iw, 32);
         mgClock = true;
@@ -9014,7 +9021,7 @@ public class Main extends Activity {
         if (mode < 0 || mode > 2) mode = 2;
         mgGauge.setMode(mode);
         if (!carSpeed) mgGauge.setAlpha(0.35f);
-        float gy = 14 + headH + 2, gb = hh - 12 - mtH - 4;
+        float gy = 14 + headH + 2, gb = Math.max(gy + 60, hh - 12 - mtH - 4);
         if (mode == 0) place(card, mgGauge, p, gy, w - 2 * p, gb - gy);
         else place(card, mgGauge, 8, gy, w - 16, gb - gy);
         LinearLayout mt = new LinearLayout(this);
