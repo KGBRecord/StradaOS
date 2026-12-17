@@ -3438,7 +3438,7 @@ public class Main extends Activity {
         if (premium && premBg != null && !Prem.mirage() && !crT) liveMap.setBackdrop(premBg, premBgHolder, Prem.mapAlpha(MAP_LIGHT));
         if (premium && Prem.faroFam()) { liveMap.setAttribution(14 * s, (Prem.cards() ? 82 : 70) * s); liveMap.setTone(Faro.mapTone(MAP_LIGHT)); }
         // Cobalto: el mapa se difumina hasta donde empieza el reproductor (abajo, hacia las tarjetas, en vertical)
-        if (premium && Prem.cob() && !mapOnly && premBg != null) liveMap.setFade(vertical ? 2 : 1, (vertical ? 150 : Math.max(260, mapW * 0.5f)) * s);
+        if (premium && Prem.cob() && !mapOnly && premBg != null) liveMap.setFade(vertical ? 2 : 1, (vertical ? Math.min(150, mapH * 0.55f) : Math.max(260, mapW * 0.5f)) * s);
         liveMap.setVisibility(premium && Prem.faroFam() ? View.VISIBLE : View.INVISIBLE);
         // 2.35: tocar el mapa entra a «Explorar» (antes cambiaba el zoom); mantener presionado: con la navegación
         // integrada, «Navegar hasta aquí» al punto tocado (también explorando); si no, el diagnóstico de siempre
@@ -4973,17 +4973,18 @@ public class Main extends Activity {
         float W0 = premW(), bottom = dockTop - (noDock ? 16 : 12);
         premHeadH = 0;
         premWide = false;
-        cobTempH = prefs.getBoolean("weather_on", true) ? 52 : 0;
+        cobTempH = prefs.getBoolean("weather_on", true) ? (vertical && shortVertical ? 44 : 52) : 0;
         mapX = 16;
         if (mapOnly) {
             mapY = premHeadY;
             mapW = W0 - 32;
         } else if (vertical) {
-            cobCardsH = shortVertical ? 360 : 450;   // más altas: llegan hasta el mapa
+            cobCardsH = shortVertical ? 336 : 450;   // más altas: llegan hasta el mapa
+            if (shortVertical) bottom -= 4;   // un respiro sobre la barra
             cobCardsY = bottom - cobCardsH;
             mapY = premHeadY + (cobTempH > 0 ? cobTempH + 8 : 0);
             mapW = W0 - 32;
-            bottom = cobCardsY;   // el difuminado termina donde empiezan las tarjetas
+            bottom = cobCardsY - 12;   // el difuminado termina donde empiezan las tarjetas (con un hueco de por medio)
         } else {
             cobColW = 256 + Math.min(60, Math.max(0, ex) / 6f);
             float px = W0 - 16 - 2 * cobColW;   // reproductor y vehículo pegados (como la referencia)
@@ -5001,9 +5002,10 @@ public class Main extends Activity {
         float W0 = premW();
         if (cobTempH > 0) buildCobTemp(24, premHeadY, (vertical ? W0 - 32 : mapW) - 8, cobTempH);
         if (vertical) {
-            float cw = (W0 - 32) / 2;
-            buildCobMusic(16, cobCardsY, cw, cobCardsH);
-            buildCobCar(16 + cw, cobCardsY, cw, cobCardsH);
+            // dos tarjetas con un hueco: sus bordes de luz ya no se juntan; el borde izquierdo del vidrio va 4 trazos adentro
+            float cg = 12, cw = (W0 - 32 - cg) / 2, ce = 4 * Math.max(1f, s) / s;
+            buildCobMusic(16 - ce, cobCardsY, cw + ce, cobCardsH);
+            buildCobCar(16 + cw + cg - ce, cobCardsY, cw + ce, cobCardsH);
         } else {
             float top = premHeadY, hh = dockTop - (noDock ? 16 : 12) - top;
             float vx = W0 - 16 - cobColW, px = vx - cobColW;
@@ -5055,7 +5057,7 @@ public class Main extends Activity {
         sourceTv.setGravity(Gravity.RIGHT);
         place(card, sourceTv, w * 0.38f, 14, w * 0.62f - m, 16);
         // elementos grandes: carátula, títulos y botones
-        float d = vertical ? Math.min(w * 0.56f, hh * 0.40f) : Math.min(w * 0.72f, hh * 0.44f);
+        float d = vertical ? Math.min(w * 0.56f, hh * (shortVertical ? 0.36f : 0.40f)) : Math.min(w * 0.72f, hh * 0.44f);
         float ps = vertical ? 56 : 60, bs = ps - 8;
         float tH = vertical ? 24 : 28, aH = vertical ? 20 : 22;
         float block = d + 14 + tH + 2 + aH + 4 + 16, avail = hh - 38 - 16, total = block + 16 + ps;
