@@ -11395,7 +11395,7 @@ public class Main extends Activity {
         int pad = (int) (20 * s);
         box.setPadding(pad, pad, pad, (int) (6 * s));
         android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        boolean narrow = dm.widthPixels < dm.heightPixels;
+        boolean narrow = dlgNarrow(dm);
         box.setOrientation(narrow ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         ImageView qr = new ImageView(this);
         qr.setImageBitmap(qrBitmap(url, (int) (170 * s)));
@@ -11713,6 +11713,14 @@ public class Main extends Activity {
             .show();
     }
 
+    /** ¿La tarjeta de Dlg es muy angosta para poner el QR al lado del texto? (vertical, o cuadrada: 720x720 da ~380 px) */
+    private boolean dlgNarrow(android.util.DisplayMetrics dm) {
+        int w = dm.widthPixels, h = dm.heightPixels;
+        if (w < h) return true;
+        float cardW = Math.min(w * 0.94f, 540 * Math.min(w / 1024f, h / 600f));
+        return cardW < 470 * s;
+    }
+
     private int trialPollGen;
 
     /** El QR para el celular. Con internet en la pantalla, el tema se activa solo; sin internet, se escribe el código. */
@@ -11725,7 +11733,7 @@ public class Main extends Activity {
         int pad = (int) (20 * s);
         box.setPadding(pad, pad, pad, (int) (6 * s));
         android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        boolean narrow = dm.widthPixels < dm.heightPixels;
+        boolean narrow = dlgNarrow(dm);
         box.setOrientation(narrow ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         ImageView qr = new ImageView(this);
         qr.setImageBitmap(qrBitmap(url, (int) (190 * s)));
@@ -14597,7 +14605,13 @@ public class Main extends Activity {
         ImageView iv = new ImageView(this);
         iv.setImageBitmap(shown);
         iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        FrameLayout.LayoutParams ivlp = new FrameLayout.LayoutParams((int) (396 * s), (int) (240 * s));
+        // la tarjeta de Dlg mide min(94% del ancho, 540·S): en pantallas cuadradas (720x720) 396·s no cabía y se cortaba
+        android.util.DisplayMetrics pdm = getResources().getDisplayMetrics();
+        int psw = pdm.widthPixels, psh = pdm.heightPixels;
+        float pS = psw >= psh ? Math.min(psw / 1024f, psh / 600f) : Math.min(psw / 600f, psh / 1024f);
+        float pfit = Math.min(396 * s, Math.min(psw * 0.94f, 540 * pS) - pad * 2 - 4);
+        float pk = Math.min(1f, Math.max(0.3f, pfit / (396 * s)));
+        FrameLayout.LayoutParams ivlp = new FrameLayout.LayoutParams((int) (396 * s * pk), (int) (240 * s * pk));
         ivlp.gravity = Gravity.CENTER;   // en pantallas anchas la foto quedaba pegada a la izquierda
         box.addView(iv, ivlp);
         String title = already ? "La foto ya trae fondo transparente"
