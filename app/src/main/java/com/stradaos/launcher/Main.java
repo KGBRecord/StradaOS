@@ -5898,7 +5898,7 @@ public class Main extends Activity {
         cdBodyX = x0; cdBodyY = top; cdBodyW = x1 - x0; cdBodyH = bottom - top;
         boolean wx = prefs.getBoolean("weather_on", true);
         if (vertical) {
-            float rowH = shortVertical ? 150 : 184, mtH = shortVertical ? 116 : 132;
+            float rowH = shortVertical ? 136 : 184, mtH = shortVertical ? 116 : 132;
             cdMtX = x0; cdMtW = cdBodyW; cdMtH = mtH; cdMtY = bottom - mtH;
             float rowY = cdMtY - gap - rowH;
             mapX = x0; mapY = top; mapW = cdBodyW; mapH = Math.max(160, rowY - gap - top);
@@ -6044,7 +6044,8 @@ public class Main extends Activity {
                     else openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { openSlot(1); } });
                 } });
         }
-        if (prefs.getBoolean("weather_on", true)) {
+        // vertical bajo: el clima ya va en su tarjeta; arriba no hay sitio y se encimaba con el engranaje
+        if (prefs.getBoolean("weather_on", true) && !shortVertical) {
             cdTopWx = new LinearLayout(this);
             cdTopWx.setGravity(Gravity.CENTER_VERTICAL);
             cdTopWx.setPadding((int) (6 * s), 0, (int) (4 * s), 0);
@@ -6307,12 +6308,14 @@ public class Main extends Activity {
         place(card, hide, cdRight ? 10 : w - 10 - 32, 10, 32, 32);
         hide.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { userCardsPlayer(false); } });
         // medidas: lo de abajo es fijo y la carátula toma lo que queda (hasta el ancho de la tarjeta)
-        float volH = 30, ctlH = 56, tlH = 30, artH = 18 * FONT, titH = 26 * FONT, srcH = 16 * FONT;
+        // tarjeta baja (vertical en pantalla muy baja): sin la fila de volumen y todo más junto, para que quepan el título y la fuente
+        boolean cpt = hh < 300;
+        float volH = cpt ? 0 : 30, ctlH = cpt ? 48 : 56, tlH = cpt ? 24 : 30, artH = (cpt ? 16 : 18) * FONT, titH = (cpt ? 22 : 26) * FONT, srcH = (cpt ? 14 : 16) * FONT;
         float fixed = volH + ctlH + tlH + artH + 2 + titH + 2 + srcH;
-        float top0 = 44, bottom0 = hh - 16, gaps = 4;
-        float a = Math.min(w - 2 * 30, bottom0 - top0 - fixed - gaps * 8);
-        a = Math.max(60, a);
-        float g = Math.max(8, Math.min(22, (bottom0 - top0 - fixed - a) / gaps));
+        float top0 = cpt ? 10 : 44, bottom0 = hh - (cpt ? 10 : 16), gaps = cpt ? 3 : 4;
+        float a = Math.min(w - 2 * 30, bottom0 - top0 - fixed - gaps * (cpt ? 4 : 8));
+        a = Math.max(cpt ? 40 : 60, a);
+        float g = Math.max(cpt ? 4 : 8, Math.min(22, (bottom0 - top0 - fixed - a) / gaps));
         float total = a + fixed + g * gaps, yy = top0 + Math.max(0, (bottom0 - top0 - total) / 2);
         playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
         playerArt.setTile(LIGHT ? 0x12000000 : 0x1CFFFFFF);
@@ -6339,11 +6342,13 @@ public class Main extends Activity {
         cdVolTv.setMinWidth((int) (40 * s));
         vol.addView(cdVolTv);
         vol.addView(vup, new LinearLayout.LayoutParams((int) (44 * s), (int) (volH * s)));
-        place(card, vol, 10, yy, w - 20, volH);
         vdn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cardsVolume(-1); } });
         vup.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cardsVolume(1); } });
-        updateCardsVol();
-        yy += volH + g;
+        if (!cpt) {
+            place(card, vol, 10, yy, w - 20, volH);
+            updateCardsVol();
+            yy += volH + g;
+        } else cdVolTv = null;
         // anterior · reproducir/pausa · siguiente
         FrameLayout prev = faroIconBtn(Faro.I_PREV, 48, 26, 0), next = faroIconBtn(Faro.I_NEXT, 48, 26, 0);
         FrameLayout play = new FrameLayout(this);
@@ -6373,15 +6378,15 @@ public class Main extends Activity {
         place(card, faroBar, p + 42, yy + 7, w - 2 * p - 84, 18);
         timePosTv = tv("", 11, MUTED, false);   // no se muestra: van separados a los lados de la línea
         yy += tlH + g;
-        artistTv = tv("Radio, Bluetooth o USB", 14, MUTED, false);
+        artistTv = tv("Radio, Bluetooth o USB", cpt ? 12 : 14, MUTED, false);
         artistTv.setGravity(Gravity.CENTER_HORIZONTAL);
         place(card, artistTv, p, yy, w - 2 * p, artH);
         yy += artH + 2;
-        trackTv = tv("Nada sonando", 20, TEXT, true);
+        trackTv = tv("Nada sonando", cpt ? 17 : 20, TEXT, true);
         trackTv.setGravity(Gravity.CENTER_HORIZONTAL);
         place(card, trackTv, p, yy, w - 2 * p, titH);
         yy += titH + 2;
-        sourceTv = tv("", 11, SOFT, true);
+        sourceTv = tv("", cpt ? 10 : 11, SOFT, true);
         sourceTv.setGravity(Gravity.CENTER_HORIZONTAL);
         sourceTv.setAlpha(0.7f);
         place(card, sourceTv, p, yy, w - 2 * p, srcH);
