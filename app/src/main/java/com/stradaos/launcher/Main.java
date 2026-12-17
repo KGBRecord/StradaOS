@@ -5259,7 +5259,7 @@ public class Main extends Activity {
         premPillH = noDock ? 0 : vertical ? 60 : 56;
         dockTop = noDock ? boardH : boardH - 10 - premPillH;
         float bottom = dockTop - (noDock ? 12 : 10), top = 8, topH = 34;
-        faroPlH = showPlayer ? (vertical ? 80 : 74) : 0;
+        faroPlH = showPlayer ? (vertical ? (shortVertical ? 70 : 80) : 74) : 0;
         faroPlY = bottom - faroPlH;
         float above = faroPlY - (showPlayer ? 10 : 0);   // donde terminan el mapa y las tarjetas
         boolean wx = prefs.getBoolean("weather_on", true);
@@ -5417,8 +5417,11 @@ public class Main extends Activity {
         boolean fadeOut = LIGHT && prev != null && !prev;
         if ((!LIGHT || fadeOut) && bH > 40) {
             float poolY = carSpeed ? gy + D * 0.80f - bTop : (lampY - bTop) * 0.25f;
+            // vertical bajo: el cono no sube hasta el velocímetro (pasaba por detrás del nombre del vehículo y del GPS)
+            float beamTop = carSpeed ? gy + D * 0.5f - bTop : 0;
+            if (carSpeed && shortVertical && lampY - (labelY + labelH + 2) >= 24) beamTop = labelY + labelH + 2 - bTop;
             final Faro.Beams beams = new Faro.Beams(this, s, new float[]{lxL * s, (lampY - bTop) * s, lxR * s, (lampY - bTop) * s},
-                (carSpeed ? gy + D * 0.5f - bTop : 0) * s, w / 2 * s, poolY * s, w * 0.42f * s);
+                beamTop * s, w / 2 * s, poolY * s, w * 0.42f * s);
             place(board, beams, x, bTop, w, bH);
             if (fadeOut) {
                 beams.setAlpha(1f);
