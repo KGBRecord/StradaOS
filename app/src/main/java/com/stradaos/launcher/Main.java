@@ -1725,13 +1725,14 @@ public class Main extends Activity {
             me.apply();
         }
         String lmode = prefs.getString("layout_mode", "auto");
-        vertical = "vertical".equals(lmode) ? canVertical(W, H) : !"horizontal".equals(lmode) && H >= W * 1.05f;
+        vertical = "vertical".equals(lmode) ? canVertical(W, H)
+                : !"horizontal".equals(lmode) && (H >= W * 0.9f || (H >= W * 0.6f && Math.min(W / 1024f, H / 600f) < (H >= W * 0.8f ? 0.8f : 0.72f)));   // cuadradas y chicas (480x480…): el lienzo vertical da textos más grandes
         if (vertical) sideDock = false;   // en vertical la barra va abajo (la lateral le quitaría ancho al mapa)
         if (premium) sideDock = false;
         // Vertical bajo (2.22, Jorge Morales: Tesla con barra de clima, ~768×880): menos de 900 de alto en el lienzo de
         // 720 de ancho. La barra de botones normal se vuelve compacta para que el mapa tenga espacio. Las verticales de
         // siempre (768×1024 = 960, 1080×1920 = 1280) no cambian.
-        shortVertical = vertical && H / (W / 720f) < 900;
+        shortVertical = vertical && H / (W / vw) < 900;
         if (shortVertical && !noDock) compactDock = true;
         float dw = 1024 + (sideDock ? RAIL + 8 : 0), dh = sideDock ? 460 : 600;
         s = Math.min(W / dw, H / dh);
@@ -1775,7 +1776,14 @@ public class Main extends Activity {
         board = new FrameLayout(this);
         FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams((int) ((dw + ex) * s), (int) (dh * s));
         blp.gravity = Gravity.CENTER;
-        root.addView(board, blp);
+        if (vertical && boardScroll) {
+            // pantalla muy baja para el diseño vertical (480x480): el inicio se desliza en vez de encogerse
+            android.widget.ScrollView sv = new android.widget.ScrollView(this);
+            sv.setVerticalScrollBarEnabled(false);
+            sv.setFillViewport(false);
+            sv.addView(board, new FrameLayout.LayoutParams(blp.width, blp.height, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
+            root.addView(sv, new FrameLayout.LayoutParams(-1, -1));
+        } else root.addView(board, blp);
 
         if (!sideDock && !noDock && !premium) {
             // franja del dock a todo el ancho (aunque la pantalla no sea 1024x600)
@@ -1840,11 +1848,22 @@ public class Main extends Activity {
     private static boolean canVertical(int W, int H) { return H >= W * 0.95f; }
     private int boxW, boxH;
     private boolean shortVertical;
+    /** Ancho del lienzo vertical: 720 en pantallas normales; baja hasta VW_MIN en pantallas chicas (480x480) para que los textos no queden diminutos. */
+    private float vw = 720;
+    static final float VW_MIN = 592f, VW_FLOOR_S = 0.95f;   // 592 = 16 + 300 (vehículo) + 12 + 248 (reproductor) + 16
+    /** Alto mínimo del lienzo vertical; si la pantalla es más baja, el inicio se desliza hacia arriba/abajo (480x480…). */
+    static final float VH_MIN = 680f;
+    private boolean boardScroll;
+    /** Ancho de una tarjeta lateral (vehículo) en vertical: 300 en el lienzo de 720, proporcional en los más angostos. */
+    private float vCarW() { return 300f; }
 
     private void buildVerticalMetrics(int W, int H) {
-        s = W / 720f;
+        vw = Math.max(VW_MIN, Math.min(720f, W / VW_FLOOR_S));
+        s = W / vw;
         float dh = H / s;
-        ex = 720 - 1024;   // negativo: lo que va pegado a la derecha se corre hacia adentro
+        boardScroll = dh < VH_MIN;
+        if (boardScroll) dh = VH_MIN;
+        ex = vw - 1024;   // negativo: lo que va pegado a la derecha se corre hacia adentro
         uiS = s;
         boardH = dh;
         ox = 0;
@@ -1883,7 +1902,7 @@ public class Main extends Activity {
             mapH = avail;
             cardH = Math.min(380, avail - 24);
             rowY = mapY + mapH - 12 - cardH;
-            if (playerLeft) insR = 312; else insL = 312;
+            if (playerLeft) insR = vCarW() + 12; else insL = vCarW() + 12;
         } else {
             mapH = avail;
             cardH = 380;
@@ -1896,13 +1915,13 @@ public class Main extends Activity {
             mapX = 16; mapW = 0;
             if (vertical) {
                 if (showCar && showPlayer) {
-                    audW = 688 - 300 - 12;
+                    audW = vw - 32 - vCarW() - 12;
                     carX = playerLeft ? 16 + audW + 12 : 16;
-                    audX = playerLeft ? 16 : 16 + 300 + 12;
+                    audX = playerLeft ? 16 : 16 + vCarW() + 12;
                 } else {
-                    audW = 688;
+                    audW = vw - 32;
                     audX = 16;
-                    carX = (720 - 300) * 0.5f;
+                    carX = (vw - vCarW()) * 0.5f;
                 }
                 return;
             }
@@ -1926,15 +1945,15 @@ public class Main extends Activity {
         }
         if (vertical) {
             mapX = 16;
-            mapW = 688;
+            mapW = vw - 32;
             if (showCar && showPlayer) {
-                audW = 688 - 300 - 12;
+                audW = vw - 32 - vCarW() - 12;
                 carX = playerLeft ? 16 + audW + 12 : 16;
-                audX = playerLeft ? 16 : 16 + 300 + 12;
+                audX = playerLeft ? 16 : 16 + vCarW() + 12;
             } else {
-                audW = 688;
+                audW = vw - 32;
                 audX = 16;
-                carX = playerLeft ? 16 + 688 - 12 - 300 : 16 + 12;
+                carX = playerLeft ? 16 + vw - 32 - 12 - vCarW() : 16 + 12;
             }
             return;
         }
@@ -4886,7 +4905,7 @@ public class Main extends Activity {
     }
 
     /** Ancho del lienzo del inicio (720 en vertical; 1024 + lo que sobre en pantallas anchas). */
-    private float premW() { return vertical ? 720 : 1024 + ex; }
+    private float premW() { return vertical ? vw : 1024 + ex; }
 
     /** Medidas: cabecera arriba, el mapa a lo ancho (desde arriba con «Solo mapa») y la píldora abajo. */
     private void premiumMetrics() {
@@ -15421,7 +15440,7 @@ public class Main extends Activity {
 
         FrameLayout panel = new FrameLayout(this);
         // horizontal: el panel ocupa toda la pantalla (cuadradas 720x720, 1024x768, 1920x720...), no solo el lienzo de 1024x600
-        float pwv = vertical ? 720 : Math.max(1024f, Math.min(boxW / s, 1500f)), phv = vertical ? boardH : Math.max(600f, boxH / s);
+        float pwv = vertical ? vw : Math.max(1024f, Math.min(boxW / s, 1500f)), phv = vertical ? boardH : Math.max(600f, boxH / s);
         FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (pwv * s), (int) (phv * s));
         plp.gravity = Gravity.CENTER;
         settingsView.addView(panel, plp);
@@ -15502,7 +15521,7 @@ public class Main extends Activity {
             }
         };
         sc.setVerticalScrollBarEnabled(false);
-        if (vertical) place(panel, sc, 16, 84, 688, boardH - 96);
+        if (vertical) place(panel, sc, 16, 84, vw - 32, boardH - 96);
         else place(panel, sc, 272, 16, pwv - 288, phv - 32);
         settingsScroll = sc; settingsScrollCat = cat; settingsScrollSub = subKey;
         LinearLayout body = new LinearLayout(this);
@@ -15574,7 +15593,7 @@ public class Main extends Activity {
         };
         hs.setHorizontalScrollBarEnabled(false);
         hs.addView(tabs, new FrameLayout.LayoutParams(-2, -1));
-        place(panel, hs, 16, 18, 688, 52);
+        place(panel, hs, 16, 18, vw - 32, 52);
     }
 
     // ── piezas de diseño ──
