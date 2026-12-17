@@ -4925,8 +4925,9 @@ public class Main extends Activity {
         if (Prem.carb()) { carbMetrics(); return; }
         if (Prem.faro()) { faroMetrics(); return; }
         if (Prem.cob()) { cobaltoMetrics(); return; }
+        if (shortVertical && !noDock) { premPillH = 60; dockTop = boardH - 16 - premPillH; }   // vertical bajo: píldora más baja, más mapa
         if (mapOnly) premHeadH = 0;
-        else if (vertical) premHeadH = 92 + 8 + (shortVertical ? 150 : 172);
+        else if (vertical) premHeadH = (shortVertical ? 80 : 92) + 8 + (shortVertical ? 150 : 172);
         else premHeadH = 150;
         mapX = 16;
         mapW = premW() - 32;
@@ -4938,7 +4939,7 @@ public class Main extends Activity {
             mapW = premW() - 32 - premColW - 12;
             mapY = premHeadY;
         }
-        mapH = Math.max(120, dockTop - (noDock ? 16 : 12) - mapY);
+        mapH = Math.max(120, dockTop - (noDock ? 16 : shortVertical ? 16 : 12) - mapY);   // vertical bajo: aire entre el mapa y la píldora
         cardH = mapH; rowY = mapY; insL = insR = 0;
         carX = audX = 16; audW = 248;
     }
@@ -10962,9 +10963,9 @@ public class Main extends Activity {
         float cw = premW() - 32, y = premHeadY, gap = 12;
         boolean wxOn = prefs.getBoolean("weather_on", true);
         int k = wxOn ? 3 : 2;
-        timeTv = tv("", vertical ? 54 : 56, TEXT, true);
+        timeTv = tv("", vertical ? (shortVertical ? 44 : 54) : 56, TEXT, true);
         dateTv = tv("", 17, RED, true);
-        dateTv.setPadding((int) (2 * s), (int) (6 * s), 0, 0);
+        dateTv.setPadding((int) (2 * s), (int) ((shortVertical ? 2 : 6) * s), 0, 0);
         LinearLayout clock = new LinearLayout(this);
         clock.setOrientation(LinearLayout.VERTICAL);
         clock.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);
@@ -10984,11 +10985,13 @@ public class Main extends Activity {
             return;
         }
         if (vertical) {
-            place(board, clock, 24, y, cw - 16, 92);
-            wy = y + 100;
+            float ch0 = shortVertical ? 80 : 92;
+            place(board, clock, 24, y, cw - 16, ch0);
+            wy = y + ch0 + 8;
             wh = shortVertical ? 150 : 172;
             wW = (cw - (k - 1) * gap) / k;
             wx0 = 16;
+            if (k == 3) wW = (cw - 2 * gap) * 0.40f;   // vertical: la música más ancha (el título y el artista no se cortan)
         } else {
             wh = premHeadH;
             wW = Math.min(240, 188 + Math.max(0, ex) / 6f);
@@ -11000,8 +11003,10 @@ public class Main extends Activity {
         float x = wx0;
         buildPremMusic(x, wy, wW, wh);
         x += wW + gap;
+        if (vertical && k == 3) wW = (cw - 2 * gap) * 0.32f;
         buildPremCar(x, wy, wW, wh);
         x += wW + gap;
+        if (vertical && k == 3) wW = (cw - 2 * gap) * 0.28f;
         if (wxOn) buildPremWeather(x, wy, wW, wh);
     }
 
@@ -11023,7 +11028,7 @@ public class Main extends Activity {
         playerArt.setSquare(LIGHT ? 0x1F000000 : 0x2EFFFFFF, LIGHT ? 0x14000000 : 0x1AFFFFFF);
         place(card, playerArt, m, ay, A, A);
         float tx = m + A + 10, tw = w - tx - m + 2;
-        trackTv = tv("Nada sonando", 14, TEXT, true);
+        trackTv = tv("Nada sonando", vertical ? 15 : 14, TEXT, true);
         place(card, trackTv, tx, ay + A * 0.5f - 21, tw, 20);
         artistTv = tv("Radio, Bluetooth o USB", 11, MUTED, false);
         place(card, artistTv, tx, ay + A * 0.5f + 3, tw, 16);
