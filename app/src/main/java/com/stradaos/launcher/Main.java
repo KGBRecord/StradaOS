@@ -10269,15 +10269,16 @@ public class Main extends Activity {
             premPillH = noDock ? 0 : 66;
             cbDockX = m; cbDockW = W0 - 2 * m; cbDockH = premPillH; cbDockY = H - m - cbDockH;
             dockTop = noDock ? H : cbDockY;
-            cbVX = m; cbVY = top; cbVW = W0 - 2 * m; cbVH = shortVertical ? 268 : 332;
+            cbVX = m; cbVY = top; cbVW = W0 - 2 * m; cbVH = shortVertical ? 244 : 332;
             float bottom = noDock ? H - m : cbDockY - m;
-            cbOvH = showPlayer || wx ? (shortVertical ? 126 : 134) : 0;
+            cbOvH = showPlayer || wx ? (shortVertical ? 118 : 134) : 0;
             mapX = m; mapY = cbVY + cbVH + m; mapW = W0 - 2 * m;
             mapH = Math.max(120, bottom - mapY);
             cbOvY = mapY + mapH - 12 - cbOvH;
-            float gap = 10, rowW = mapW - 24;
-            cbPlX = mapX + 12; cbPlW = !wx ? rowW : !showPlayer ? 0 : (rowW - gap) * 0.58f;
-            cbWxX = cbPlX + (cbPlW > 0 ? cbPlW + gap : 0); cbWxW = wx ? mapX + 12 + rowW - cbWxX : 0;
+            // pantalla muy baja: el reproductor y el clima a ras de la tarjeta del vehículo y con más ancho para el clima
+            float gap = 10, oi = shortVertical ? 0 : 12, rowW = mapW - 2 * oi;
+            cbPlX = mapX + oi; cbPlW = !wx ? rowW : !showPlayer ? 0 : (rowW - gap) * (shortVertical ? 0.5f : 0.58f);
+            cbWxX = cbPlX + (cbPlW > 0 ? cbPlW + gap : 0); cbWxW = wx ? mapX + oi + rowW - cbWxX : 0;
         } else {
             premPillH = noDock ? 0 : 62;
             // 2.42 (#91, carros con el volante a la derecha): la píldora de apps puede ir al borde derecho
@@ -10340,18 +10341,18 @@ public class Main extends Activity {
         GradientDrawable d = round(Faro.tile(LIGHT), cbTopH / 2);
         d.setStroke(Math.max(1, (int) s), LIGHT ? 0x14000000 : 0x14FFFFFF);
         b.setBackground(d);
-        b.setPadding((int) (12 * s), 0, (int) (14 * s), 0);
+        b.setPadding((int) ((vertical ? 9 : 12) * s), 0, (int) ((vertical ? 10 : 14) * s), 0);
         ImageView pic = icon(ic, 20);
         pic.setColorFilter(accent ? RED : TEXT);
         b.addView(pic, new LinearLayout.LayoutParams((int) (20 * s), (int) (20 * s)));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding((int) (9 * s), 0, 0, 0);
+        col.setPadding((int) ((vertical ? 7 : 9) * s), 0, 0, 0);
         TextView t = tv(title, 13, TEXT, true);
         col.addView(t);
         TextView sub = tv("", 10, MUTED, false);
         sub.setPadding(0, (int) (2 * s), 0, 0);
-        sub.setMaxWidth((int) (118 * s));
+        sub.setMaxWidth((int) ((vertical ? 96 : 118) * s));
         col.addView(sub);
         b.addView(col, new LinearLayout.LayoutParams(-2, -2));
         b.setTag(sub);
@@ -10397,13 +10398,15 @@ public class Main extends Activity {
             LinearLayout cp = carbProj("phone_iphone", "CarPlay", false);
             cpSubTv = (TextView) cp.getTag();
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, (int) (cbTopH * s));
-            lp.leftMargin = (int) (8 * s);
+            lp.leftMargin = (int) ((vertical ? 6 : 8) * s);
             proj.addView(cp, lp);
             cp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openCarPlay(); } });
             cp.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickFor("carplay", "CarPlay"); return true; } });
         }
         float icEnd = x + left.getChildCount() * 36 + 8;
-        if (vertical) place(board, proj, icEnd, y, w * 0.64f - icEnd, cbTopH);
+        // vertical: la hora tiene su propio tramo a la derecha (sin pisar a las píldoras); en lienzos angostos sin la fecha
+        float rw = vertical ? w * (W0 >= 660 ? 0.34f : 0.30f) : w * 0.64f;
+        if (vertical) place(board, proj, icEnd, y, x + w - rw - 6 - icEnd, cbTopH);
         else {
             float px0 = Math.max(cbVX, icEnd), px1 = cbVX + cbVW;
             place(board, proj, px0, y, px1 - px0, cbTopH);
@@ -10417,6 +10420,7 @@ public class Main extends Activity {
         dateTv = tv("", 13, MUTED, false);
         dateTv.setPadding((int) (10 * s), 0, (int) (4 * s), 0);
         right.addView(dateTv);
+        if (vertical && W0 < 660) dateTv.setVisibility(View.GONE);
         premTopRow = right;
         if (noDock) {
             FrameLayout apps = faroIconBtn(Faro.I_APPS, 34, 16, Faro.tile(LIGHT));
@@ -10433,7 +10437,7 @@ public class Main extends Activity {
         glp.leftMargin = (int) (10 * s);
         right.addView(gear, glp);
         gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
-        place(board, right, x + w * 0.36f, y, w * 0.64f, cbTopH);
+        place(board, right, vertical ? x + w - rw : x + w * 0.36f, y, vertical ? rw : w * 0.64f, cbTopH);
         obdShortDate = true;
         obdBarAttach(board, new View[]{left, proj}, right, Float.NaN, y, cbTopH, false);
     }
@@ -10451,15 +10455,15 @@ public class Main extends Activity {
         carGauge = null; mapGauge = null; faroGauge = null;
         String col = Carbono.car(prefs.getString("carb_car", "silver"));
         // el carro «sale» de la tarjeta: su parte de atrás queda cortada por el borde de arriba
-        final float CUT = 0.2f;
+        final float CUT = vertical && shortVertical ? 0.1f : 0.2f;   // pantalla baja: se ve más del carro
         float speedH = carSpeed ? 84 : 0, mh, mx, my, mw, sx, sy, sw, cw, chF, carCx;
         boolean stack;
         if (vertical) {
             // izquierda: velocidad arriba y los dos mantenimientos abajo; derecha: el carro
             chF = (hh - 6) / (1 - CUT);
             cw = chF * Carbono.CAR_ASPECT;
-            float colW = cw + 2 * in;
-            carCx = w - colW / 2;
+            float colW = cw * (1 + 2 * Carbono.SH_X * 0.75f) + in;   // con su sombra, sin pegarse al borde
+            carCx = w - colW / 2 - 4;
             mx = in; mw = w - colW - in; mh = Math.min(124, hh * 0.42f); my = hh - in - mh;
             sx = in; sy = in; sw = mw;
             if (!carSpeed) { mh = hh - 2 * in; my = in; }
