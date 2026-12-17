@@ -1743,11 +1743,15 @@ public class Main extends Activity {
         // con la barra lateral en pantallas que no son tan bajas (p. ej. 1024x600) las tarjetas crecen hasta llenar
         // el alto, en vez de dejar franjas vacías arriba y abajo
         if (sideDock && H / s > dh + 1) dh = H / s;
+        // pantallas casi cuadradas o 4:3 (720x720, 1024x768): el tablero también crece hacia abajo en vez de dejar
+        // franjas negras arriba y abajo (la barra de botones se pega al borde de abajo)
+        float growH = !sideDock && H / s > dh + 1 ? H / s - dh : 0;
+        if (growH > 0) dh += growH;
         uiS = Math.min(W / 1024f, H / 600f);
         boardH = dh;
         ox = sideDock && railLeft ? RAIL + 8 : 0;   // la barra lateral, por defecto del lado del reproductor (el del conductor)
         // compacta (2.17, Druids07): más baja que antes (500), con menos espacio arriba y abajo
-        dockTop = sideDock ? dh : noDock ? 600 : compactDock ? 512 : 456;
+        dockTop = sideDock ? dh : noDock ? 600 + growH : (compactDock ? 512 : 456) + growH;
         cardH = sideDock ? dh - 80 : dockTop - 76;
         mapY = rowY = 64;
         mapH = cardH;
